@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu" />
+    <title>Portifólio-Mike</title>
+
+</head>
+
+<body>
+    <div class="particulas"></div>
+    <header>
+        <nav class="navegacao">
+            <button class="hamburguer" id="hamburguer" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="menu" id="menu">
+                <li>
+                    <a href="#inicio" class="menu-link">Inicio</a>
+                </li>
+
+
+                <li>
+                    <a href="#sobre" class="menu-link">Sobre</a>
+                </li>
+
+
+                <li>
+                    <a href="#projetos" class="menu-link">Projetos</a>
+                </li>
+
+
+                <li>
+                    <a href="#contatos" class="menu-link">Contatos</a>
+                </li>
+                <li>
+                    <a href="#habilidades" class="menu-link">Habilidades</a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+    <main id="inicio" class="cabecario">
+
+        <img src="./assets/mike.jpg" alt="Mike" class="foto-perfil">
+        <h1>Mike Da Silva</h1>
+        <p class="cabecario-sub-titulo">Desenvolvedor Front End</p>
+
+
+
+    </main>
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">Óla,sou Mike Silva, profissional com 10 anos de experiência em
+                controle de acesso, em transição para a área de programação com foco em Front-End. Tenho me dedicado
+                intensamente ao aprendizado de HTML, CSS e JavaScript, com o objetivo de criar interfaces intuitivas e
+                funcionais. Sou pró-ativo, atento aos detalhes e aberto a aprender novas tecnologias, valorizando o
+                trabalho em equipe para encontrar soluções criativas. Busco minha primeira oportunidade como
+                desenvolvedor Front-End júnior, preparado para contribuir com minha experiência e crescer na área de
+                tecnologia. 📩 Estou à disposição para conversar sobre oportunidades. Vamos trocar uma ideia?</p>
+
+
+        </div>
+    </section>
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="carrossel-container">
+            <button class="btn-carrossel prev">&#10094;</button> <!-- seta esquerda -->
+            <div class="projetos-caixa">
+                <div class="projetos-card">
+                    <img src="./assets/we-care.png" alt="Projeto 1" class="projetos-imagem">
+                    <div class="caixa-textos-projetos">
+                        <h3 class="info-projetos">Pet-Shopping</h3>
+                        <p class="paragrafo-projetos">Um Site projetado para um Pet Shopping, aonde o cuidado e o
+                            carinho
+                            com
+                            seu pet é valorizado</p>
+                    </div>
+                </div>
+                <div class="projetos-card">
+                    <img src="./assets/Conversor-JS.png" alt="Projeto 2" class="projetos-imagem">
+                    <div class="caixa-textos-projetos">
+                        <h3 class="info-projetos">Conversor De Moedas</h3>
+                        <p class="paragrafo-projetos">O site é um conversor de moedas desenvolvido com HTML, CSS e
+                            JavaScript.</p>
+                    </div>
+                </div>
+                <div class="projetos-card">
+                    <img src="./assets/DEV-Sorteio.png" alt="Projeto 3" class="projetos-imagem">
+                    <div class="caixa-textos-projetos">
+                        <h3 class="info-projetos">Dev Sorteio</h3>
+                        <p class="paragrafo-projetos">Um Site feito para você que deseja realizar sorteios de forma
+                            simples e divertida.Desenvolvido com HTML, CSS e JavaScript.</p>
+                    </div>
+                </div>
+                <div class="projetos-card">
+                    <img src="./assets/JokenPô.png" alt="Projeto 4" class="projetos-imagem">
+                    <div class="caixa-textos-projetos">
+                        <h3 class="info-projetos">JokenPô</h3>
+                        <p class="paragrafo-projetos">O site é um jogo clássico de pedra, papel e tesoura, desenvolvido
+                            com HTML, CSS e JavaScript.</p>
+                    </div>
+                </div>
+                <div class="projetos-card">
+                    <img src="./assets/mario bross.png" alt="Projeto 5" class="projetos-imagem">
+                    <div class="caixa-textos-projetos">
+                        <h3 class="info-projetos">Mario Bross</h3>
+                        <p class="paragrafo-projetos">O site é inspirado no clássico Mario Bross, esse site visa voçê
+                            que deseja mostrar seus serviços de forma se vender para o mercado.</p>
+                    </div>
+                </div>
+                <button class="btn-carrossel next">&#10095;</button> <!-- seta direita -->
+            </div>
+    </section>
+
+    <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+
+            </div>
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite Sua mensagem aqui" rows="6" id="mensagem"></textarea>
+            </div>
+            <button type="submit" class="botão-form">Enviar WhatsAPP</button>
+        </form>
+    </section>
+    <section id="habilidades" class="habilidades">
+        <h2 class="habilidades-titulo">Minhas Habilidades</h2>
+        <div class="habilidades-caixa" >
+            <div class="habilidades-card" style ="--delay: 1s">
+                <img src="./assets/html5.png" alt="HTML" class="habilidades-imagem">
+
+            </div>
+            <div class="habilidades-card" style="--delay: 2s">
+                <img src="./assets/css-3.png" alt="CSS" class="habilidades-imagem">
+
+            </div>
+            <div class="habilidades-card" style="--delay: 3s">
+                <img src="./assets/java-script.png" alt="JavaScript" class="habilidades-imagem">
+
+            </div>
+            <div class="habilidades-card" style="--delay: 4s">
+                <img src="./assets/github.png" alt="GitHub" class="habilidades-imagem">
+
+            </div>
+            <div class="habilidades-card" style="--delay: 5s">
+                <img src="./assets/figma.png" alt="Figma" class="habilidades-imagem">
+
+            </div>
+    </section>
+    <script src="./script.js"> </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,512 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Noto Sans", sans-serif;
+    ;
+}
+
+html {
+    scroll-behavior: smooth;
+
+}
+
+:root {
+    --primaria: #4f46e5;
+    --secundaria: #7c3aed;
+    --escuro: #0f172a;
+    --claro: #e2e8f0;
+    --vidro: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--escuro);
+    color: var(--claro);
+}
+
+
+header {
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    /* Certifique-se de que o cabeçalho fique acima de outros elementos */
+}
+
+.navegacao {
+    position: fixed;
+    top: 0;
+    background: rgba(15, 23, 42, 0.8);
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem;
+}
+
+
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+    justify-content: center;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--claro);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+/* Botão hamburguer (mobile)-escondido no desktop*/
+.hamburguer {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--claro);
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburguer span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: #2d2a32;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.menu-link::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    transition: width 0.5s;
+}
+
+.menu-link:hover::after {
+    width: 100%;
+}
+
+
+.cabecario {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+
+}
+
+.foto-perfil {
+    width: 350px;
+    height: 350px;
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+    border-radius: 50%;
+    border: 4px solid var(--vidro);
+    animation: flutuar 5s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: var(--primaria);
+    font-weight: bold;
+    margin: 20px;
+}
+
+.cabecario-sub-titulo {
+    font-size: 1.5rem;
+    color: var(--claro);
+}
+
+.sobre {
+    padding: 6rem 2rem;
+}
+
+.sobre-titulo {
+    font-size: 3rem;
+    color: var(--claro);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sobre-caixa {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    /* From https://css.glass */
+    background: rgba(39, 34, 201, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(39, 34, 201, 0.3);
+}
+
+.sobre-paragrafo {
+    text-align: center;
+    font-size: 1.2rem;
+
+}
+
+.projetos {
+    padding: 6rem 2rem;
+
+}
+
+.projetos-titulo {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+
+.projetos-caixa {
+    display: flex;
+    gap: 2rem;
+    scroll-behavior: smooth;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* remove a barra noFirefox */
+
+}
+
+.projetos-caixa::-webkit-scrollbar {
+    display: none;
+    /* remove a barra no Chrome e Safari */
+}
+
+.carrossel-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+
+.projetos-card {
+    flex: 0 0 300px;
+    /* cada card tem largura fixa */
+    overflow: hidden;
+    transition: all 0.6s ease;
+    cursor: pointer;
+    /* From https://css.glass */
+    background: rgba(39, 34, 201, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(39, 34, 201, 0.3);
+}
+
+.projetos-card img {
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.projetos-card:hover {
+    box-shadow: 0 20px 35px rgba(20, 12, 161, 0.2);
+    transform: translateY(-10px) scale(1.03);
+
+}
+
+.btn-carrossel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    font-size: 2rem;
+    color: rgb(7, 7, 7);
+    padding: 0.5rem 1rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    z-index: 10;
+    /* 👈 ISSO É O MAIS IMPORTANTE */
+}
+
+.btn-carrossel:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.btn-carrossel.prev {
+    left: 0;
+}
+
+.btn-carrossel.next {
+    right: 0;
+}
+
+.projetos-imagem {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.caixa-textos-projetos {
+    padding: 1.5rem;
+}
+
+.info-projetos {
+    margin-bottom: 5px;
+}
+
+.paragrafo-projetos {
+    color: rgba(226, 232, 240, 0, 8);
+    line-height: 1.25rem;
+
+}
+
+.contatos {
+    padding: 6rem 2rem;
+
+
+}
+
+.contatos-titulo {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 30px;
+
+}
+
+.formulario-contato {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    padding: 2rem;
+    border: 1px solid var(--vidro);
+    border-radius: 16px;
+}
+
+.campo-form {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: var(--claro);
+    border: 1px solid var(--vidro);
+    outline: none;
+}
+
+.campo-form:focus {
+    border-color: var(--secundaria);
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.3);
+
+}
+
+.grupo-form {
+    margin-bottom: 1.5rem;
+}
+
+.botão-form {
+    color: var(--claro);
+    background: linear-gradient(45deg, var(--primaria), var(--secundaria));
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.5 ease;
+
+}
+
+.botão-form:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+}
+
+.particulas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+    background:
+        radial-gradient(circle at 10% 20% var(--primaria) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80% var(--secundaria) 0%, transparent 20%),
+        var(--escuro);
+
+}
+
+.habilidades {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    
+}
+
+.habilidades-titulo {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.habilidades-caixa {
+     width: 100%;
+    height: 50px;
+    display: flex;
+    position: relative;
+}
+.habilidades-card{
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    left: 100%;
+    animation: autoRun 10s linear infinite;
+    animation-delay: var(--delay);
+}
+.habilidades-imagem {
+    width: 100%;
+    height: 80px;
+    object-fit: contain;
+    
+}
+
+@keyframes autoRun{
+    from{
+        left: 100%;
+    }
+    to{
+        left: -50px;
+    }
+}
+
+
+@keyframes flutuar {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+
+}
+
+@media screen and (max-width: 768px) {
+    .menu {
+        position: fixed;
+        top: 70px;
+        /* logo abaixo da nav*/
+        left: 0;
+        right: 0;
+        background: var(--claro);
+        flex-direction: column;
+        padding: 30px;
+        gap: 20px;
+        box-shadow: 0 4px 20px rgba(157, 78, 221, 0.1);
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+        z-index: 9999;
+      
+        
+    }
+
+    .menu.active {
+        transform: translateY(0);
+        opacity: 1;
+
+    }
+
+    .menu-link {
+        display: block;
+        padding: 1rem;
+        color: var(--escuro);
+    }
+
+    .menu li {
+        width: 100%;
+
+    }
+
+    .hamburguer {
+        display: flex;
+
+    }
+
+    .hamburguer.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburguer.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburguer.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .cabecario-sub-titulo {
+        font-size: 1.2rem;
+    }
+
+    .foto-perfil {
+        width: 250px;
+        height: 250px;
+    }
+
+    .sobre {
+        padding: 4rem 1rem;
+    }
+
+    .projetos {
+
+        padding: 4rem 1rem;
+        overflow: hidden;
+    }
+
+    .contatos {
+        padding: 4rem 1rem;
+    }
+
+    .habilidades{
+        width: 100%;
+        height: 1.5rem;
+        
+    }
+    
+        .habilidades-card{
+            width: 50px;
+            height: 50px;
+            
+        }
+        .habilidades-caixa{
+            gap: 15px;
+        }
+
+    @media screen and (max-width: 768px) {
+        
+    
+      .navegacao {
+        position: fixed;
+        top: 0;
+        background: rgba(15, 23, 42, 0.8);
+        width: 100%;
+        z-index: 100;
+        padding: 1.5rem;
+      }
+    }
+}
