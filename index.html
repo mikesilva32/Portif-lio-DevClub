@@ -11,6 +11,9 @@
         rel="stylesheet">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
     <title>Portifólio-Mike</title>
 
 </head>
@@ -36,7 +39,7 @@
 
 
                 <li>
-                    <a href="#projetos" class="menu-link">Projetos</a>
+                    <a href="#projects" class="menu-link">Projetos</a>
                 </li>
 
 
@@ -54,8 +57,8 @@
 
         <img src="./assets/mike.jpg" alt="Mike" class="foto-perfil">
         <h1>Mike Da Silva</h1>
-        <p class="cabecario-sub-titulo">Desenvolvedor Front End</p>
-
+        <p class="cabecario-sub-titulo">Desenvolvedor Front - End</p>
+       
 
 
     </main>
@@ -73,57 +76,116 @@
 
         </div>
     </section>
-    <section id="projetos" class="projetos">
-        <h2 class="projetos-titulo">Meus Projetos</h2>
-        <div class="carrossel-container">
-            <button class="btn-carrossel prev">&#10094;</button> <!-- seta esquerda -->
-            <div class="projetos-caixa">
-                <div class="projetos-card">
-                    <img src="./assets/we-care.png" alt="Projeto 1" class="projetos-imagem">
-                    <div class="caixa-textos-projetos">
-                        <h3 class="info-projetos">Pet-Shopping</h3>
-                        <p class="paragrafo-projetos">Um Site projetado para um Pet Shopping, aonde o cuidado e o
-                            carinho
-                            com
-                            seu pet é valorizado</p>
-                    </div>
-                </div>
-                <div class="projetos-card">
-                    <img src="./assets/Conversor-JS.png" alt="Projeto 2" class="projetos-imagem">
-                    <div class="caixa-textos-projetos">
-                        <h3 class="info-projetos">Conversor De Moedas</h3>
-                        <p class="paragrafo-projetos">O site é um conversor de moedas desenvolvido com HTML, CSS e
-                            JavaScript.</p>
-                    </div>
-                </div>
-                <div class="projetos-card">
-                    <img src="./assets/DEV-Sorteio.png" alt="Projeto 3" class="projetos-imagem">
-                    <div class="caixa-textos-projetos">
-                        <h3 class="info-projetos">Dev Sorteio</h3>
-                        <p class="paragrafo-projetos">Um Site feito para você que deseja realizar sorteios de forma
-                            simples e divertida.Desenvolvido com HTML, CSS e JavaScript.</p>
-                    </div>
-                </div>
-                <div class="projetos-card">
-                    <img src="./assets/JokenPô.png" alt="Projeto 4" class="projetos-imagem">
-                    <div class="caixa-textos-projetos">
-                        <h3 class="info-projetos">JokenPô</h3>
-                        <p class="paragrafo-projetos">O site é um jogo clássico de pedra, papel e tesoura, desenvolvido
-                            com HTML, CSS e JavaScript.</p>
-                    </div>
-                </div>
-                <div class="projetos-card">
-                    <img src="./assets/mario bross.png" alt="Projeto 5" class="projetos-imagem">
-                    <div class="caixa-textos-projetos">
-                        <h3 class="info-projetos">Mario Bross</h3>
-                        <p class="paragrafo-projetos">O site é inspirado no clássico Mario Bross, esse site visa voçê
-                            que deseja mostrar seus serviços de forma se vender para o mercado.</p>
-                    </div>
-                </div>
-                <button class="btn-carrossel next">&#10095;</button> <!-- seta direita -->
+       <section id="habilidades" class="habilidades">
+        <h2 class="habilidades-titulo">Minhas Habilidades</h2>
+        <div class="habilidades-caixa">
+            <div class="habilidades-card">
+                <img src="./assets/html5.png" alt="HTML" class="habilidades-imagem">
+
+            </div>
+            <div class="habilidades-card">
+                <img src="./assets/css-3.png" alt="CSS" class="habilidades-imagem">
+
+            </div>
+            <div class="habilidades-card">
+                <img src="./assets/java-script.png" alt="JavaScript" class="habilidades-imagem">
+
+            </div>
+            <div class="habilidades-card" >
+                <img src="./assets/github.png" alt="GitHub" class="habilidades-imagem">
+
+            </div>
+            <div class="habilidades-card">
+                <img src="./assets/figma.png" alt="Figma" class="habilidades-imagem">
+
             </div>
     </section>
 
+    <div class="container-projects" id="projects">
+       
+
+        <div class="list-projects">
+            <div class="project active">
+                <div class="project-image">
+                    <img class="card" src="./assets/we-care.png " alt="Projeto We Care">
+                </div>
+                <div class="content">
+                    <h2 class="project-name">We Care</h2>
+                    <p class="project-descrition">O site é um projeto de um pet shop, desenvolvido com HTML, CSS e
+                        JavaScript, visando oferecer uma experiência agradável para os amantes de animais.</p>
+                </div>
+            </div>
+            <div class="project">
+                <div class="project-image">
+                    <img class="card" src="./assets/Conversor-JS.png" alt="Projeto Conversor de Moedas">
+                </div>
+                <div class="content">
+                    <h2 class="project-name">Conversor De Moedas</h2>
+                    <p class="project-descrition">O site é um conversor de moedas desenvolvido com HTML, CSS e
+                        JavaScript.</p>
+                </div>
+            </div>
+            <div class="project">
+                <div class="project-image">
+                    <img class="card" src="./assets/DEV-Sorteio.png" alt="Projeto Dev Sorteio">
+                </div>
+                <div class="content">
+                    <h2 class="project-name">Dev Sorteio</h2>
+                    <p class="project-descrition">Um Site feito para você que deseja realizar sorteios de forma
+                        simples e divertida.Desenvolvido com HTML, CSS e JavaScript</p>
+                </div>
+            </div>
+            <div class="project">
+                <div class="project-image">
+                    <img class="card" src="./assets/JokenPô.png" alt="Projeto JokenPô">
+                </div>
+                <div class="content">
+                    <h2 class="project-name">JokenPô</h2>
+                    <p class="project-descrition">O site é um jogo clássico de pedra, papel e tesoura,
+                        desenvolvido com HTML, CSS e JavaScript.</p>
+                </div>
+            </div>
+            <div class="project">
+                <div class="project-image">
+                    <img class="card" src="./assets/mario bross.png " alt="Projeto Mario Bross">
+                </div>
+                <div class="content">
+                    <h2 class="project-name">Mario Bross</h2>
+                    <p class="project-descrition">O site é inspirado no clássico Mario Bross, esse site
+                        visa voçê que deseja mostrar seus serviços de forma se vender para o mercado</p>
+                </div>
+            </div>
+
+        </div>
+        <div class="arrows">
+            <button class="arrow-btn" id="prev">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
+                </svg>
+            </button>
+            <button class="arrow-btn" id="next">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-arrow-right-circle" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z" />
+                </svg>
+            </button>
+        </div>
+        <div class="indicators">
+            <div class="numbers">01</div>
+            <div class="dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </div>
+
+   
     <section id="contatos" class="contatos">
         <h2 class="contatos-titulo">Entre em Contato</h2>
         <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
@@ -136,34 +198,38 @@
             </div>
             <button type="submit" class="botão-form">Enviar WhatsAPP</button>
         </form>
+        <div class="icones">
+          <a href="https://www.linkedin.com/in/mike-silva25" target="_blank">
+            <img src="./assets/linkedin.png" alt="linkedin" class="icons-logo">
+            
+            </a>
+         <a href="https://github.com/mikesilva32" target="_blank">
+            <img src="./assets/github (3).png" alt="github" class="icons-logo">
+         </a>
+        </div>
+       
     </section>
-    <section id="habilidades" class="habilidades">
-        <h2 class="habilidades-titulo">Minhas Habilidades</h2>
-        <div class="habilidades-caixa" >
-            <div class="habilidades-card" style ="--delay: 1s">
-                <img src="./assets/html5.png" alt="HTML" class="habilidades-imagem">
+    <footer class="footer">
+        <div class="footer-direitos">
+            <img src="./assets/copyright.png" alt="copyrigth">
+            <p class="footer-paragrafo"> 2026 Mike Silva 
+                Todos os direitos reservados. </p>
+        </div>
+    </footer>
+    
 
-            </div>
-            <div class="habilidades-card" style="--delay: 2s">
-                <img src="./assets/css-3.png" alt="CSS" class="habilidades-imagem">
-
-            </div>
-            <div class="habilidades-card" style="--delay: 3s">
-                <img src="./assets/java-script.png" alt="JavaScript" class="habilidades-imagem">
-
-            </div>
-            <div class="habilidades-card" style="--delay: 4s">
-                <img src="./assets/github.png" alt="GitHub" class="habilidades-imagem">
-
-            </div>
-            <div class="habilidades-card" style="--delay: 5s">
-                <img src="./assets/figma.png" alt="Figma" class="habilidades-imagem">
-
-            </div>
-    </section>
     <script src="./script.js"> </script>
 
 
 </body>
 
 </html>
+
+<!--Pet-Shopping >Um Site projetado para um Pet Shopping, aonde o cuidado e o
+                            carinho
+                            com
+                            seu pet é valorizado</p>/Conversor De Moedas O site é um conversor de moedas desenvolvido com HTML, CSS e
+JavaScript. /Dev Sorteio  Um Site feito para você que deseja realizar sorteios de forma
+                            simples e divertida.Desenvolvido com HTML, CSS e JavaScript/JokenPô O site é um jogo clássico de pedra, papel e tesoura, desenvolvido
+                            com HTML, CSS e JavaScript.</Mario Bross O site é inspirado no clássico Mario Bross, esse site visa voçê
+                            que deseja mostrar seus serviços de forma se vender para o mercado-->

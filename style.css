@@ -22,6 +22,9 @@ html {
 body {
     background-color: var(--escuro);
     color: var(--claro);
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
 }
 
 
@@ -55,7 +58,8 @@ header {
 
 .menu-link {
     text-decoration: none;
-    color: var(--claro);
+    color: #00f7ff;
+    font-family: "Orbitron", sans-serif;
     font-weight: 500;
     position: relative;
     padding: 0.5rem 0;
@@ -95,6 +99,7 @@ header {
     width: 100%;
 }
 
+/* carrosel projetos*/
 
 .cabecario {
     min-height: 100vh;
@@ -117,14 +122,24 @@ header {
 
 h1 {
     font-size: 3.5rem;
-    color: var(--primaria);
-    font-weight: bold;
+    color: #00f7ff;
+    font-weight: 800;
     margin: 20px;
+    font-family: "Orbitron", sans-serif;
 }
 
 .cabecario-sub-titulo {
     font-size: 1.5rem;
-    color: var(--claro);
+    color: #00f7ff;
+    font-family: "Orbitron", sans-serif;
+    font-weight: 500;
+}
+
+.icons-logo {
+    width: 40px;
+    height: 40px;
+    margin-top: 10px;
+    filter: drop-shadow(0 0 10px rgba(0, 247, 255, 0.5));
 }
 
 .sobre {
@@ -157,122 +172,183 @@ h1 {
 
 }
 
-.projetos {
-    padding: 6rem 2rem;
-
-}
-
-.projetos-titulo {
-    text-align: center;
-    font-size: 3rem;
-    margin-bottom: 30px;
-}
-
-
-.projetos-caixa {
-    display: flex;
-    gap: 2rem;
-    scroll-behavior: smooth;
-    overflow-x: auto;
-    scrollbar-width: none;
-    /* remove a barra noFirefox */
-
-}
-
-.projetos-caixa::-webkit-scrollbar {
-    display: none;
-    /* remove a barra no Chrome e Safari */
-}
-
-.carrossel-container {
+/* carrosel projetos*/
+.container-projects {
     position: relative;
-    max-width: 1000px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 300px;
+    min-height: 520px;
+    /* garante espaço para os projetos e os indicadores */
+    padding-bottom: 80px;
+    /* deixa o indicador sempre visível embaixo */
+}
+
+.list-projects {
+    width: 80%;
+    height: 100%;
     margin: 0 auto;
-    overflow: hidden;
+    position: relative;
 }
 
-
-.projetos-card {
-    flex: 0 0 300px;
-    /* cada card tem largura fixa */
-    overflow: hidden;
-    transition: all 0.6s ease;
-    cursor: pointer;
-    /* From https://css.glass */
-    background: rgba(39, 34, 201, 0.2);
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(39, 34, 201, 0.3);
+.projects-titulo {
+    font-size: 32px;
+    font-family: "Orbitron", sans-serif;
+    color: #00f7ff;
+    margin-bottom: 150px;
 }
 
-.projetos-card img {
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.projetos-card:hover {
-    box-shadow: 0 20px 35px rgba(20, 12, 161, 0.2);
-    transform: translateY(-10px) scale(1.03);
-
-}
-
-.btn-carrossel {
+.project {
     position: absolute;
+    inset: 0;
+    display: flex;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    /* ANIMAÇÃO*/
+    transform: translateX(100vw);
+    transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out;
+}
+
+.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.project-image {
+    width: 100%;
+    min-height: 240px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.project-image img {
+    width: 70%;
+    max-width: 420px;
+    height: auto;
+    filter: drop-shadow(0 0 30px rgba(0, 247, 255, 0.3));
+    /*ANIMAÇÃO*/
+    transform: translateX(200px);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition-delay: 0.5s;
+}
+
+.active .project-image img {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.content {
+    width: 100%;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+}
+
+
+.project-name {
+    font-size: 2.5rem;
+    font-family: "Orbitron", sans-serif;
+    text-transform: uppercase;
+    color: #00f7ff;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+
+}
+
+.project-descrition {
+    font-size: 1.5rem;
+    color: var(--claro);
+    line-height: 1.6rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.arrows {
+    position: absolute;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
     top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.1);
-    border: none;
-    font-size: 2rem;
-    color: rgb(7, 7, 7);
-    padding: 0.5rem 1rem;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+.arrow-btn {
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     cursor: pointer;
-    transition: background 0.3s ease;
-    z-index: 10;
-    /* 👈 ISSO É O MAIS IMPORTANTE */
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 247, 255, 0.3);
 }
 
-.btn-carrossel:hover {
-    background: rgba(255, 255, 255, 0.3);
+.arrow-btn:hover {
+    background-color: rgba(0, 247, 255, 0.2);
+    border-color: #00f7ff;
 }
 
-.btn-carrossel.prev {
-    left: 0;
+.indicators {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 5;
 }
 
-.btn-carrossel.next {
-    right: 0;
+.numbers {
+    font-family: "Orbitron", sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.2);
 }
 
-.projetos-imagem {
-    height: 200px;
-    width: 100%;
-    object-fit: cover;
+.dots {
+    display: flex;
+    gap: 10px;
 }
 
-.caixa-textos-projetos {
-    padding: 1.5rem;
+.dot {
+    width: 40px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+
 }
 
-.info-projetos {
-    margin-bottom: 5px;
-}
-
-.paragrafo-projetos {
-    color: rgba(226, 232, 240, 0, 8);
-    line-height: 1.25rem;
-
+.dot.active {
+    background-color: #00f7ff;
+    box-shadow: rgba(0, 247, 255, 0.5);
 }
 
 .contatos {
     padding: 6rem 2rem;
+    margin-top: 100px;
 
 
 }
 
 .contatos-titulo {
+    font-family: "Orbitron", sans-serif;
+    color: #00f7ff;
+    font-weight: 800;
     text-align: center;
     font-size: 3rem;
     margin-bottom: 30px;
@@ -327,6 +403,13 @@ h1 {
     box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
 }
 
+.icones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
 .particulas {
     position: fixed;
     top: 0;
@@ -343,49 +426,83 @@ h1 {
 }
 
 .habilidades {
+    width: 70%;
+    height: 400px;
+    cursor: pointer;
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-direction: column;
     gap: 20px;
-    width: 100%;
-    
+    margin: 0 auto;
+    margin-top: 200px;
+
 }
 
+
 .habilidades-titulo {
+    font-family: "Orbitron", sans-serif;
+    font-weight: 800;
+    color: #00f7ff;
     text-align: center;
     font-size: 3rem;
     margin-bottom: 30px;
 }
 
 .habilidades-caixa {
-     width: 100%;
-    height: 50px;
     display: flex;
-    position: relative;
+    border-radius: 8px;
+    justify-content: space-around;
+    gap: 30px;
+    ;
 }
-.habilidades-card{
+
+.habilidades-card {
     width: 100px;
     height: 100px;
-    position: absolute;
-    left: 100%;
-    animation: autoRun 10s linear infinite;
-    animation-delay: var(--delay);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /*ANIMAÇÃO*/
+
 }
+
+.habilidades-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.4);
+    transition: all 0.3s ease;
+}
+
 .habilidades-imagem {
     width: 100%;
     height: 80px;
     object-fit: contain;
-    
+
 }
 
-@keyframes autoRun{
-    from{
-        left: 100%;
-    }
-    to{
-        left: -50px;
-    }
+.footer {
+    width: 100%;
+    height: 60px;
+    background-color: var(--primaria);
+    display: flex;
+    justify-content: center;
 }
 
+.footer-direitos {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-direitos img {
+    width: 30px;
+    height: 20px;
+    filter: invert(2);
+}
+
+.footer-paragrafo {
+    font-family: "Orbitron", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--claro);
+}
 
 @keyframes flutuar {
 
@@ -417,8 +534,8 @@ h1 {
         opacity: 0;
         transition: all 0.3s ease-in-out;
         z-index: 9999;
-      
-        
+
+
     }
 
     .menu.active {
@@ -472,41 +589,209 @@ h1 {
         padding: 4rem 1rem;
     }
 
-    .projetos {
+    .sobre-caixa {
+        padding: 1rem;
+        max-width: 600px;
+        border-radius: 8px;
+    }
 
-        padding: 4rem 1rem;
-        overflow: hidden;
+    .container-projects {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+
+    }
+
+    .project {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+
+    }
+
+    .list-project {
+        width: 90%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 40px;
+    }
+
+    .project-descrition {
+        max-width: 400px;
+        font-size: 1rem;
+        color: var(--claro);
+        line-height: 1rem;
+        margin-bottom: 15px;
+    }
+
+    .project-name {
+        font-size: 2rem;
+
+        text-transform: uppercase;
+        color: #00f7ff;
+        font-weight: 500;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+
+    }
+
+    .project-image img {
+        width: 80%;
+        max-width: 200px;
+        height: 150px;
+        margin-top: 80px;
+    }
+
+    .indicators {
+        margin-top: 80px;
     }
 
     .contatos {
+        margin-top: 80px;
         padding: 4rem 1rem;
     }
 
-    .habilidades{
-        width: 100%;
-        height: 1.5rem;
-        
+    .habilidades {
+        width: 90%;
+        min-height: 320px;
+        margin-top: 120px;
+        padding-top: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 20px;
     }
-    
-        .habilidades-card{
-            width: 50px;
-            height: 50px;
-            
-        }
-        .habilidades-caixa{
-            gap: 15px;
-        }
 
-    @media screen and (max-width: 768px) {
-        
-    
-      .navegacao {
-        position: fixed;
-        top: 0;
-        background: rgba(15, 23, 42, 0.8);
+    .habilidades-caixa {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 30px;
+
+    }
+
+    .habilidades-titulo {
+        font-size: 2rem;
+    }
+
+    .habilidades-card {
+        height: 80px;
+        width: 80px;
+
+    }
+
+    .habilidades-imagem img {
+        width: 55px;
+        height: 60px;
+        object-fit: contain;
+    }
+
+    .footer {
         width: 100%;
-        z-index: 100;
-        padding: 1.5rem;
-      }
+        height: 40px;
+    }
+    .footer-direitos img{
+         width:20px;
+         height: 10px;
+    }
+    .footer-paragrafo{
+      font-weight: 400;
+      font-size: 0.8rem;
+      width: 200px;
+      height: 20px; 
+      letter-spacing: 1px;
+    }
+    @media screen and (max-width: 768px) {
+
+
+        .navegacao {
+            position: fixed;
+            top: 0;
+            background: rgba(15, 23, 42, 0.8);
+            width: 100%;
+            z-index: 100;
+            padding: 1.5rem;
+        }
     }
 }
+
+
+/* .container-projects {
+        padding: 2rem 1rem;
+        min-height: auto!important;
+        margin-top: 40px!important;
+        position: relative;
+        padding-bottom: 120px;
+        height: auto;
+        }
+    .project{
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        position: absolute;
+        inset: 0;
+    }
+    .project-image {
+        width: 100%;
+       min-height: auto; 
+    }    
+    .list-projects {
+        width: 100%;
+        height: auto!important;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+    }
+    .content{
+        width: 100%;
+        padding-right: 0;
+            align-items: center;
+            text-align: center;
+    }
+    .project-name {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+    .project-descrition {
+        font-size: 0.95rem;
+        width: 100%;
+       text-align: center;
+       
+    }
+    .project-image img {
+        width: 100%;
+        max-width: 100%;
+        max-height: 220px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    .indicators{
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform:none;
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        
+        
+    }
+    .numbers {
+        font-size: 2rem;
+    }
+    
+    .dot{
+        width: 30px;
+        height: 3px;
+        
+    }
+     .dot.active {
+        background-color: #00f7ff;
+        box-shadow: rgba(0, 247, 255, 0.5);
+    }   */

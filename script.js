@@ -38,48 +38,57 @@
                     menu.classList.remove('active');
                 });
             });
-            
+       
              
-        const caixa = document.querySelector('.projetos-caixa');
-        const prev = document.querySelector('.btn-carrossel.prev');
-        const next = document.querySelector('.btn-carrossel.next');
+        // carrosel dos projetos
+        const prevButton = document.getElementById('prev')
+        const nextButton = document.getElementById("next")
+        const projects = document.querySelectorAll(".project")
+        const dots =document.querySelectorAll(".dot")
+        const numberIdicaitor = document.querySelector(".numbers")
+        const list = document.querySelector(".projects-list")
         
-        const scrollAmount = 350; // 👈 avança mais que 1 card (300 + gap)
-        // Botão de avançar
-        next.addEventListener('click', () => {
-            caixa.scrollBy({ left: scrollAmount, behavior: "smooth" }); // 👉 direita
-        });
-        // Botão de voltar
-        prev.addEventListener('click', () => {
-            caixa.scrollBy({ left: -scrollAmount, behavior: "smooth" }); // 👈 esquerda
-        });
 
-        function avancarCarrossel(){
-           const chegouNoFim =
-           caixa.scrollLeft + caixa.clientWidth >= caixa.scrollWidth
-    
-           if(chegouNoFim){
-               caixa.scrollTo({ left: 0, behavior: "smooth" })
-           }else{   
-                caixa.scrollBy({ left: scrollAmount, behavior: "smooth" });
+        let active = 0;
+        const total = projects.length
+        let timer;
 
-           }
+       
+        function update(direction){
+
+          document.querySelector(".project.active").classList.remove("active")
+          document.querySelector(".dot.active").classList.remove("active")  
+
+
+          if(direction > 0){
+            active = active + 1
+            if(active === total){
+                active = 0
+            }
+
+          }
+           else if(direction < 0){
+            active = active - 1
+            if(active < 0){
+                active = total - 1
+            } 
+
+
+          }
+          
+           projects[active].classList.add("active")
+           dots[active].classList.add("active")
+
+          numberIdicaitor.textContent = String(active + 1 ).padStart(2 ,"0")
         }
-
-        // Controle de  pausa e retorno
-
-        let autoScroll;
-
-        function iniciarAutoScroll(){
-            autoScroll = setInterval(avancarCarrossel, 3000);
-        }
-
-        function pararAutoScroll(){
-            clearInterval(autoScroll);
-        }
-
-        caixa.addEventListener( 'mouseenter', pararAutoScroll);
-        caixa.addEventListener( 'mouseleave', iniciarAutoScroll);
-
-        // Inicializa o automatico
-        iniciarAutoScroll();
+          clearInterval(timer)
+          timer = setInterval(()=>{
+            update(1)
+          },5000);
+        
+        prevButton.addEventListener("click", () => {
+            update(-1)
+        })
+         nextButton.addEventListener("click", () => {
+            update(1)
+        })
