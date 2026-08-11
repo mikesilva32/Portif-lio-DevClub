@@ -32,7 +32,7 @@ header {
     display: flex;
     justify-content: center;
     position: fixed;
-    width: 100%;
+    width: 80%;
     top: 0;
     z-index: 1000;
     /* Certifique-se de que o cabeçalho fique acima de outros elementos */
@@ -70,9 +70,15 @@ header {
     display: none;
     flex-direction: column;
     gap: 5px;
-    background: var(--claro);
     cursor: pointer;
     padding: 5px;
+    /* From https://css.glass */
+    background: rgba(173, 206, 225, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(173, 206, 225, 0.35);
 }
 
 .hamburguer span {
@@ -541,7 +547,13 @@ h1 {
     .menu.active {
         transform: translateY(0);
         opacity: 1;
-
+        /* From https://css.glass */
+        background: rgba(173, 206, 225, 0.2);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        border: 1px solid rgba(173, 206, 225, 0.35);
     }
 
     .menu-link {
@@ -694,17 +706,20 @@ h1 {
         width: 100%;
         height: 40px;
     }
-    .footer-direitos img{
-         width:20px;
-         height: 10px;
+
+    .footer-direitos img {
+        width: 20px;
+        height: 10px;
     }
-    .footer-paragrafo{
-      font-weight: 400;
-      font-size: 0.8rem;
-      width: 200px;
-      height: 20px; 
-      letter-spacing: 1px;
+
+    .footer-paragrafo {
+        font-weight: 400;
+        font-size: 0.8rem;
+        width: 200px;
+        height: 20px;
+        letter-spacing: 1px;
     }
+
     @media screen and (max-width: 768px) {
 
 
